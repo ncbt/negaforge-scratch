@@ -9,6 +9,7 @@ real projects. Its work items are beads with the prefix `ns`.
 uv sync
 uv run greet          # Hello, world!
 uv run greet Ada      # Hello, Ada!
+uv run greet --shout Ada  # HELLO, ADA!
 ```
 
 ## Test
