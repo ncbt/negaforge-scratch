@@ -10,6 +10,7 @@ uv sync
 uv run greet          # Hello, world!
 uv run greet Ada      # Hello, Ada!
 uv run greet --shout Ada  # HELLO, ADA!
+uv run greet --times 3 Ada  # Hello, Ada! (three lines; N must be at least 1)
 ```
 
 ## Test
