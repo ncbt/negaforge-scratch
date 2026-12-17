@@ -41,4 +41,6 @@ def test_main_times_rejects_less_than_one(bad, capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--times", bad, "Ada"])
     assert exc.value.code != 0
-    assert "at least 1" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "at least 1" in err
+    assert f"got {bad}" in err
