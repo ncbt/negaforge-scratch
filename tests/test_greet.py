@@ -21,6 +21,18 @@ def test_main_shout(capsys):
     assert capsys.readouterr().out == "HELLO, ADA!\n"
 
 
+def test_main_whisper(capsys):
+    assert main(["--whisper", "Ada"]) == 0
+    assert capsys.readouterr().out == "hello, ada!\n"
+
+
+def test_main_whisper_and_shout_conflict(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--whisper", "--shout", "Ada"])
+    assert exc.value.code != 0
+    assert "not allowed with" in capsys.readouterr().err
+
+
 def test_main_times_default(capsys):
     assert main(["Ada"]) == 0
     assert capsys.readouterr().out == "Hello, Ada!\n"
